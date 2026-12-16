@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>ZTR Contact Page</title>
     <link href="style.css" rel="stylesheet">
     <script src="script.js"></script>
@@ -39,7 +40,6 @@
             </tr>
             <tr>
               <td>Number: 0918 926 5443</td>
-            </tr>
             </tr>
           </table>
         </section>
