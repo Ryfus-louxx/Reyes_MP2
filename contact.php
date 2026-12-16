@@ -7,6 +7,18 @@
     <script src="script.js"></script>
   </head>
   <body>
+     <?php 
+        require 'connect.php';
+            if ($_SERVER["REQUEST_METHOD"] == "POST") {
+              $full_name    = $_POST['name'];
+              $phone        = $_POST['phone'];
+              $email        = $_POST['email'];
+              $inquiry_type = $_POST['inquiry'];
+              $message      = $_POST['message'];
+              $sql  = "INSERT INTO inquiries (full_name, phone, email, inquiry_type, message) VALUES (?, ?, ?, ?, ?)";
+              $stmt = mysqli_prepare($conn, $sql);
+              mysqli_stmt_bind_param($stmt, "sssss", $full_name, $phone, $email, $inquiry_type, $message);
+       ?>
     <header>
       <h2><img src="logo.jpg" alt="logo"/></h2>
     </header>
@@ -53,8 +65,16 @@
           </table>
         </section>
        <section>
-         <form action="connect.php" method="POST">
+         <form method="POST">
            <legend>Send Inquiries Here!</legend>
+           <?php
+              if (mysqli_stmt_execute($stmt)) {
+                echo "<p>Inquiry Submitted!</p>";
+               }
+              mysqli_stmt_close($stmt);
+              mysqli_close($conn);
+            }
+            ?>
            <label for="name">Name:</label>
            <input type="text" id="name" name="name" placeholder="Enter Full Name" required>
            <label for="phone">Phone:</label>
